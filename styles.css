@@ -6,7 +6,7 @@
     - Styling container, tombol, form, popup, kamera, dan media
 ========================================================================================================= */
 /* ============================
-   GLOBAL LAYOUT
+   GLOBAL LAYOUT (SCALE 0.8)
 ============================ */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -17,7 +17,8 @@ html {
     padding: 0;
     width: 100%;
     max-width: 100%;
-    overflow-x: clip; /* Mencegah geser kiri-kanan tanpa merusak position: sticky */
+    overflow-x: clip;
+    touch-action: pan-y; /* Mengizinkan scroll vertikal saja, mencegah geser kiri-kanan */
     -webkit-text-size-adjust: 100%;
 }
 
@@ -27,14 +28,14 @@ body {
     width: 100%;
     max-width: 100%;
     min-height: 100vh;
-    min-height: 100dvh; /* Lebih pas untuk tinggi layar dinamis di Android & iOS */
+    min-height: 100dvh;
     overflow-x: clip;
     overflow-y: auto;
+    touch-action: pan-y;
     font-family: "Poppins", sans-serif;
     background: #2acfe8;
 }
 
-/* Cegah elemen media/teks di dalam halaman melebihi lebar layar */
 img,
 svg,
 video,
@@ -50,12 +51,12 @@ iframe {
     background: #fff;
     max-width: 700px;
     width: 100%;
-    min-width: 0; /* Penting jika .container berada di dalam flex/grid parent */
+    min-width: 0;
     height: auto;
     padding: 40px 30px;
     border-radius: 16px;
     margin: 0 auto;
-    overflow-wrap: anywhere; /* Mencegah kata/URL/kode sangat panjang melebar ke samping */
+    overflow-wrap: anywhere;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     transition: box-shadow 0.3s ease;
     will-change: box-shadow;
@@ -78,6 +79,7 @@ iframe {
         border-radius: 12px;
     }
 }
+
 /* ============================
    TITLE & SUBTITLE (FULL FIT)
 ============================ */
