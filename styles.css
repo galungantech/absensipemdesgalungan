@@ -17,8 +17,8 @@ html {
     padding: 0;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden; /* Kunci utama agar layar tidak geser kanan-kiri */
-    -webkit-text-size-adjust: 100%; /* Mencegah auto-resize font di iOS */
+    overflow-x: clip; /* Mencegah geser kiri-kanan tanpa merusak position: sticky */
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -26,11 +26,21 @@ body {
     padding: 30px;
     width: 100%;
     max-width: 100%;
-    min-height: 100vh;      /* Tinggi minimal penuh layar tanpa memotong scroll */
-    overflow-x: hidden;
-    overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */
+    min-height: 100vh;
+    min-height: 100dvh; /* Lebih pas untuk tinggi layar dinamis di Android & iOS */
+    overflow-x: clip;
+    overflow-y: auto;
     font-family: "Poppins", sans-serif;
-    background: #2acfe8;    /* Warna background halaman */
+    background: #2acfe8;
+}
+
+/* Cegah elemen media/teks di dalam halaman melebihi lebar layar */
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
 }
 
 /* ============================
@@ -38,15 +48,21 @@ body {
 ============================ */
 .container {
     background: #fff;
-    max-width: 700px;       /* Lebar maksimal container */
-    width: 100%;            /* Responsif */
-    height: auto;           /* Tinggi menyesuaikan konten */
+    max-width: 700px;
+    width: 100%;
+    min-width: 0; /* Penting jika .container berada di dalam flex/grid parent */
+    height: auto;
     padding: 40px 30px;
     border-radius: 16px;
-    margin: 0 auto;         /* Center horizontally */
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    margin: 0 auto;
+    overflow-wrap: anywhere; /* Mencegah kata/URL/kode sangat panjang melebar ke samping */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     transition: box-shadow 0.3s ease;
-    will-change: box-shadow; /* Optimasi hover effect */
+    will-change: box-shadow;
+}
+
+.container:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
 }
 
 /* ============================
@@ -62,11 +78,6 @@ body {
         border-radius: 12px;
     }
 }
-
-.container:hover {
-    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
-}
-
 /* ============================
    TITLE & SUBTITLE (FULL FIT)
 ============================ */
