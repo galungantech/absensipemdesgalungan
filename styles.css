@@ -6,76 +6,43 @@
     - Styling container, tombol, form, popup, kamera, dan media
 ========================================================================================================= */
 /* ============================
-   GLOBAL LAYOUT (SCALE 0.8)
+   GLOBAL LAYOUT
 ============================ */
-*, *::before, *::after {
-            box-sizing: border-box;
-        }
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;           /* Pastikan body mengambil tinggi penuh layar */
+    overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */    
+    overflow-x: hidden; /* Mencegah geser kanan-kiri */
+    -webkit-text-size-adjust: 100%; /* Mencegah auto-resize font di iOS */
+  }
 
-        html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            max-width: 100%;
-            overflow-x: clip;
-            touch-action: pan-y;
-            -webkit-text-size-adjust: 100%;
-            font-size: 16px;
-        }
+body {
+    font-family: "Poppins", sans-serif;
+    background: #2acfe8;    /* Warna background halaman */
+    padding: 30px;
+}
 
-        body {
-            margin: 0;
-            padding: clamp(16px, 3vw, 30px);
-            width: 100%;
-            max-width: 100%;
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: clip;
-            overflow-y: auto;
-            touch-action: pan-y;
-            font-family: "Poppins", sans-serif;
-            font-size: clamp(1rem, 1.2vw, 1.0625rem);
-            background: #2acfe8;
-        }
+/* ============================
+   CONTAINER UTAMA
+============================ */
+.container {
+    background: #fff;
+    max-width: 700px;       /* Lebar maksimal container */
+    width: 100%;            /* Responsif */
+    height: auto;           /* Tinggi menyesuaikan konten */
+    padding: 40px 30px;
+    border-radius: 16px;
+    margin: 0 auto;         /* Center horizontally */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: box-shadow 0.3s ease;
+    will-change: box-shadow; /* Optimasi hover effect */
+}
 
-        img, svg, video, iframe {
-            max-width: 100%;
-            height: auto;
-        }
-
-        .container {
-            background: #fff;
-            max-width: min(700px, 100%);
-            width: 100%;
-            min-width: 0;
-            padding: clamp(20px, 3.5vw, 40px) clamp(18px, 3vw, 30px);
-            border-radius: 16px;
-            margin: 0 auto;
-            overflow-wrap: anywhere;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-            transition: box-shadow 0.3s ease;
-            will-change: box-shadow;
-        }
-
-        .container > * {
-            max-width: 100%;
-            min-width: 0;
-        }
-
-        .container:hover {
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        @media screen and (max-width: 600px) {
-            body {
-                padding: 16px;
-            }
-
-            .container {
-                padding: 24px 18px;
-                border-radius: 12px;
-            }
-        }
+.container:hover {
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
 
 /* ============================
    TITLE & SUBTITLE (FULL FIT)
