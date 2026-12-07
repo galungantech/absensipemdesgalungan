@@ -9,76 +9,73 @@
    GLOBAL LAYOUT (SCALE 0.8)
 ============================ */
 *, *::before, *::after {
-    box-sizing: border-box;
-}
+            box-sizing: border-box;
+        }
 
-html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-    touch-action: pan-y; /* Mengizinkan scroll vertikal saja, mencegah geser kiri-kanan */
-    -webkit-text-size-adjust: 100%;
-}
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            touch-action: pan-y;
+            -webkit-text-size-adjust: 100%;
+            font-size: 16px;
+        }
 
-body {
-    margin: 0;
-    padding: 30px;
-    width: 100%;
-    max-width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: clip;
-    overflow-y: auto;
-    touch-action: pan-y;
-    font-family: "Poppins", sans-serif;
-    background: #2acfe8;
-}
+        body {
+            margin: 0;
+            padding: clamp(16px, 3vw, 30px);
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: clip;
+            overflow-y: auto;
+            touch-action: pan-y;
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(1rem, 1.2vw, 1.0625rem);
+            background: #2acfe8;
+        }
 
-img,
-svg,
-video,
-iframe {
-    max-width: 100%;
-    height: auto;
-}
+        img, svg, video, iframe {
+            max-width: 100%;
+            height: auto;
+        }
 
-/* ============================
-   CONTAINER UTAMA
-============================ */
-.container {
-    background: #fff;
-    max-width: 700px;
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    padding: 40px 30px;
-    border-radius: 16px;
-    margin: 0 auto;
-    overflow-wrap: anywhere;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    transition: box-shadow 0.3s ease;
-    will-change: box-shadow;
-}
+        .container {
+            background: #fff;
+            max-width: min(700px, 100%);
+            width: 100%;
+            min-width: 0;
+            padding: clamp(20px, 3.5vw, 40px) clamp(18px, 3vw, 30px);
+            border-radius: 16px;
+            margin: 0 auto;
+            overflow-wrap: anywhere;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: box-shadow 0.3s ease;
+            will-change: box-shadow;
+        }
 
-.container:hover {
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
-}
+        .container > * {
+            max-width: 100%;
+            min-width: 0;
+        }
 
-/* ============================
-   RESPONSIVE MOBILE (ANDROID & IOS)
-============================ */
-@media screen and (max-width: 600px) {
-    body {
-        padding: 16px;
-    }
+        .container:hover {
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
 
-    .container {
-        padding: 24px 18px;
-        border-radius: 12px;
-    }
-}
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+
+            .container {
+                padding: 24px 18px;
+                border-radius: 12px;
+            }
+        }
 
 /* ============================
    TITLE & SUBTITLE (FULL FIT)
