@@ -12,7 +12,7 @@ html, body {
     margin: 0;
     padding: 0;
     width: 80%;
-    height: 100%;           /* Pastikan body mengambil tinggi penuh layar */
+    height: 80%;           /* Pastikan body mengambil tinggi penuh layar */
     overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */    
     overflow-x: hidden; /* Mencegah geser kanan-kiri */
     -webkit-text-size-adjust: 100%; /* Mencegah auto-resize font di iOS */
