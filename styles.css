@@ -8,20 +8,29 @@
 /* ============================
    GLOBAL LAYOUT
 ============================ */
-html, body {
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;           /* Pastikan body mengambil tinggi penuh layar */
-    overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */    
-    overflow-x: hidden; /* Mencegah geser kanan-kiri */
+    max-width: 100%;
+    overflow-x: hidden; /* Kunci utama agar layar tidak geser kanan-kiri */
     -webkit-text-size-adjust: 100%; /* Mencegah auto-resize font di iOS */
-  }
+}
 
 body {
+    margin: 0;
+    padding: 30px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;      /* Tinggi minimal penuh layar tanpa memotong scroll */
+    overflow-x: hidden;
+    overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */
     font-family: "Poppins", sans-serif;
     background: #2acfe8;    /* Warna background halaman */
-    padding: 30px;
 }
 
 /* ============================
@@ -38,6 +47,20 @@ body {
     box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     transition: box-shadow 0.3s ease;
     will-change: box-shadow; /* Optimasi hover effect */
+}
+
+/* ============================
+   RESPONSIVE MOBILE (ANDROID & IOS)
+============================ */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
 }
 
 .container:hover {
