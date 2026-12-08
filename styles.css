@@ -763,4 +763,57 @@ textarea.form-control {
         overflow-wrap: anywhere;
     }
 }
+
+
+/* =========================================
+   AUTO FIT FONT - TULISAN TETAP SATU BARIS
+========================================= */
+
+/* Judul dan subjudul */
+.title,
+.subtitle {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    max-width: 100%;
+    font-size: clamp(8px, 2.5vw, 18px);
+}
+
+/* Tanggal dan waktu */
+#tanggalWaktuLogin,
+#tanggalWaktuAbsen {
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: clamp(8px, 2.2vw, 14px);
+}
+
+/* Tulisan tombol */
+.button input,
+.btn-home,
+.btn-gps,
+.d-flex button {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: clip;
+    font-size: clamp(8px, 2.5vw, 16px);
+}
+
+/* Tabel laporan */
+#Laporan-Absensi #Laporan-Absensi-Table th,
+#Laporan-Absensi #Laporan-Absensi-Table td {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: clip;
+    font-size: clamp(7px, 1.8vw, 12px);
+}
+
+/* Label dan input */
+label,
+input,
+select,
+textarea {
+    max-width: 100%;
+    font-size: 0.8em;
+}
+
 \n</style>
