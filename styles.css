@@ -30,7 +30,7 @@ body {
 .container {
     background: #fff;
     max-width: 700px;       /* Lebar maksimal container */
-    width: 80%;            /* Responsif */
+    width: 90%;            /* Responsif */
     height: auto;           /* Tinggi menyesuaikan konten */
     padding: 40px 30px;
     border-radius: 16px;
