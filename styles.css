@@ -11,7 +11,7 @@
 html, body {
     margin: 0;
     padding: 0;
-    width: 100%;
+    width: 50%;
     height: 100%;           /* Pastikan body mengambil tinggi penuh layar */
     overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */    
     overflow-x: hidden; /* Mencegah geser kanan-kiri */
@@ -29,7 +29,7 @@ body {
 ============================ */
 .container {
     background: #fff;
-    max-width: 450px;       /* Lebar maksimal container */
+    max-width: 550px;       /* Lebar maksimal container */
     width: 100%;            /* Responsif */
     height: auto;           /* Tinggi menyesuaikan konten */
     padding: 40px 30px;
