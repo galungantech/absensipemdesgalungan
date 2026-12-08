@@ -29,8 +29,8 @@ body {
 ============================ */
 .container {
     background: #fff;
-    max-width: 700px;       /* Lebar maksimal container */
-    width: 90%;            /* Responsif */
+    max-width: 450px;       /* Lebar maksimal container */
+    width: 100%;            /* Responsif */
     height: auto;           /* Tinggi menyesuaikan konten */
     padding: 40px 30px;
     border-radius: 16px;
