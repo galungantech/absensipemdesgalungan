@@ -764,9 +764,9 @@ textarea.form-control {
     }
 }
 
-
 /* =========================================
-   AUTO FIT FONT - TULISAN TETAP SATU BARIS
+   AUTO FIT FONT - RESPONSIVE 80%
+   Tulisan satu baris dan menyesuaikan layar
 ========================================= */
 
 /* Judul dan subjudul */
@@ -776,18 +776,19 @@ textarea.form-control {
     overflow: hidden !important;
     text-overflow: clip !important;
     max-width: 100%;
-    font-size: clamp(8px, 2.5vw, 18px);
+    font-size: clamp(13px, 3vw, 20px);
 }
 
 /* Tanggal dan waktu */
 #tanggalWaktuLogin,
 #tanggalWaktuAbsen {
-    white-space: nowrap;
+    white-space: nowrap !important;
     overflow: hidden;
-    font-size: clamp(10px, 2.2vw, 16px);
+    text-overflow: clip;
+    font-size: clamp(12px, 2.5vw, 16px);
 }
 
-/* Tulisan tombol */
+/* Tulisan tombol utama */
 .button input,
 .btn-home,
 .btn-gps,
@@ -795,7 +796,7 @@ textarea.form-control {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: clip;
-    font-size: clamp(8px, 2.5vw, 16px);
+    font-size: clamp(11px, 2.8vw, 17px);
 }
 
 /* Tabel laporan */
@@ -804,16 +805,24 @@ textarea.form-control {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: clip;
-    font-size: clamp(7px, 1.8vw, 12px);
+    font-size: clamp(10px, 2vw, 13px);
 }
 
 /* Label dan input */
-label,
+label {
+    font-size: clamp(12px, 2.5vw, 15px);
+}
+
 input,
 select,
 textarea {
     max-width: 100%;
-    font-size: 0.8em;
+    font-size: clamp(12px, 2.5vw, 15px);
+}
+
+/* Placeholder */
+textarea::placeholder {
+    font-size: clamp(10px, 2.2vw, 12px);
 }
 
 </style>
