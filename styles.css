@@ -18,16 +18,18 @@ html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;           /* Pastikan body mengambil tinggi penuh layar */
-    overflow-y: auto;       /* Scroll vertikal jika konten melebihi tinggi */    
-    overflow-x: hidden; /* Mencegah geser kanan-kiri */
-    -webkit-text-size-adjust: 100%; /* Mencegah auto-resize font di iOS */
-  }
+    min-height: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Mencegah halaman bergeser ke kiri/kanan */
+    overflow-y: auto;   /* Scroll vertikal tetap tersedia jika konten panjang */
+    -webkit-text-size-adjust: 100%;
+}
 
 body {
     font-family: "Poppins", sans-serif;
-    background: #2acfe8;    /* Warna background halaman */
-    padding: 30px;
+    background: #2acfe8;
+    padding: 15px;
+    box-sizing: border-box;
 }
 
 /* ============================
@@ -35,7 +37,7 @@ body {
 ============================ */
 .container {
     background: #fff;
-    max-width: 700px;       /* Lebar maksimal container */
+    max-width: 550px;       /* Lebar maksimal container */
     width: 100%;            /* Responsif */
     height: auto;           /* Tinggi menyesuaikan konten */
     padding: 40px 30px;
@@ -657,4 +659,161 @@ CSS CONTAINER & KONTEN LAPORAN ABSENSI
   background: #3b82f6;
   color: white;
 }
+
+
+/* =====================================================================
+   PENYESUAIAN TAMBAHAN - LAYOUT RESPONSIF DAN TANPA GESER HORIZONTAL
+   Diletakkan di bagian paling bawah agar mengesampingkan aturan sebelumnya.
+===================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Container utama */
+.container {
+    width: 100%;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Laporan absensi */
+#Laporan-Absensi {
+    width: 100%;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+#Laporan-Absensi .Laporan-Absensi-content {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tabel mengikuti lebar kontainer.
+   Jika kolom terlalu banyak, teks akan membungkus agar halaman tidak melebar. */
+#Laporan-Absensi .table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+#Laporan-Absensi #Laporan-Absensi-Table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Pengaturan password */
+#pengaturan-password {
+    width: 100%;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* Elemen media dan form tidak boleh melewati lebar kontainer */
+img,
+video,
+canvas,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+textarea.form-control {
+    box-sizing: border-box;
+}
+
+/* Penyesuaian layar kecil */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container,
+    #Laporan-Absensi,
+    #pengaturan-password {
+        max-width: 100%;
+    }
+
+    .container {
+        padding: 25px 20px;
+    }
+
+    #Laporan-Absensi .Laporan-Absensi-content {
+        padding: 15px;
+    }
+
+    #pengaturan-password {
+        padding: 25px 20px;
+    }
+
+    #Laporan-Absensi #Laporan-Absensi-Table th,
+    #Laporan-Absensi #Laporan-Absensi-Table td {
+        padding: 5px;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* =========================================
+   AUTO FIT FONT - TULISAN TETAP SATU BARIS
+========================================= */
+
+/* Judul dan subjudul */
+.title,
+.subtitle {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    max-width: 100%;
+    font-size: clamp(8px, 2.5vw, 18px);
+}
+
+/* Tanggal dan waktu */
+#tanggalWaktuLogin,
+#tanggalWaktuAbsen {
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: clamp(8px, 2.2vw, 14px);
+}
+
+/* Tulisan tombol */
+.button input,
+.btn-home,
+.btn-gps,
+.d-flex button {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: clip;
+    font-size: clamp(8px, 2.5vw, 16px);
+}
+
+/* Tabel laporan */
+#Laporan-Absensi #Laporan-Absensi-Table th,
+#Laporan-Absensi #Laporan-Absensi-Table td {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: clip;
+    font-size: clamp(7px, 1.8vw, 12px);
+}
+
+/* Label dan input */
+label,
+input,
+select,
+textarea {
+    max-width: 100%;
+    font-size: 0.8em;
+}
+
 </style>
