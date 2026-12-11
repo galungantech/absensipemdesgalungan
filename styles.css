@@ -812,7 +812,7 @@ h2.title {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: clip;
-    font-size: clamp(14px, 2.8vw, 18px) !important;;
+    font-size: clamp(14px, 2.8vw, 18px) !important;
 }
 
 /* Tabel laporan */
