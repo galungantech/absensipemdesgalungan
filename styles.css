@@ -789,7 +789,7 @@ h2.title {
     overflow: visible !important;
     text-overflow: clip !important;
 
-    font-size: clamp(12px, 4.2vw, 18px) !important;
+    font-size: clamp(14px, 4.2vw, 20px) !important;
     letter-spacing: -0.4px !important;
     line-height: 1.3 !important;
     text-align: center !important;
