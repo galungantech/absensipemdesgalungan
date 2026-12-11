@@ -775,8 +775,8 @@ textarea.form-control {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: clip !important;
-    max-width: 80%;
-    font-size: clamp(12px, 2vw, 16px);
+    max-width: 100%;
+    font-size: clamp(12px, 1.8vw, 14px);
 }
 
 /* Tanggal dan waktu */
