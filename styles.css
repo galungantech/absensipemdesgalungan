@@ -812,7 +812,7 @@ h2.title {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: clip;
-    font-size: clamp(11px, 2.8vw, 17px);
+    font-size: clamp(14px, 2.8vw, 18px) !important;;
 }
 
 /* Tabel laporan */
@@ -826,19 +826,19 @@ h2.title {
 
 /* Label dan input */
 label {
-    font-size: clamp(12px, 2.5vw, 15px);
+    font-size: clamp(12px, 2.5vw, 15px) !important;
 }
 
 input,
 select,
 textarea {
     max-width: 100%;
-    font-size: clamp(12px, 2.5vw, 15px);
+    font-size: clamp(10px, 2.2vw, 12px) !important;
 }
 
 /* Placeholder */
 textarea::placeholder {
-    font-size: clamp(10px, 2.2vw, 12px);
+    font-size: clamp(10px, 2.2vw, 12px) !important;
 }
 
 </style>
