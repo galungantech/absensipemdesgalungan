@@ -801,7 +801,7 @@ h2.title {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: clip;
-    font-size: clamp(12px, 2.5vw, 16px);
+    font-size: clamp(12px, 2.5vw, 16px) !important;
 }
 
 /* Tulisan tombol utama */
@@ -812,7 +812,7 @@ h2.title {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: clip;
-    font-size: clamp(14px, 2.8vw, 18px) !important;
+    font-size: clamp(12px, 2.5vw, 16px) !important;
 }
 
 /* Tabel laporan */
@@ -826,19 +826,19 @@ h2.title {
 
 /* Label dan input */
 label {
-    font-size: clamp(12px, 2.5vw, 15px) !important;
+    font-size: clamp(12px, 2.5vw, 16px) !important;
 }
 
 input,
 select,
 textarea {
     max-width: 100%;
-    font-size: clamp(10px, 2.2vw, 12px) !important;
+    font-size: clamp(12px, 2.5vw, 16px) !important;
 }
 
 /* Placeholder */
 textarea::placeholder {
-    font-size: clamp(10px, 2.2vw, 12px) !important;
+    font-size: clamp(12px, 2.5vw, 16px) !important;
 }
 
 </style>
