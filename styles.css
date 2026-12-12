@@ -831,7 +831,7 @@ label {
 
 input,
 select,
-gps,
+#gps,
 textarea {
     max-width: 100%;
     font-size: clamp(12px, 2.5vw, 16px) !important;
