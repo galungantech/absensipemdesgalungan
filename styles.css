@@ -375,22 +375,23 @@ textarea::placeholder {
 }
 
 /* ============================
-   GPS
+   GPS - RESPONSIVE
 ============================ */
-#gps:focus { outline: none; }
+#gps:focus {
+    outline: none;
+}
+
 #gps {
     border: 1px solid #ccc;
     padding: 8px;
     min-height: 80px;
     max-height: 200px;
     overflow-y: auto;
-
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: break-word;
-
     font-family: inherit;
-    font-size: clamp(10px, 2.5vw, 14px) !important;
+    font-size: clamp(12px, 2.5vw, 16px) !important;
     line-height: 1.4;
     box-sizing: border-box;
     width: 100%;
